@@ -533,6 +533,36 @@ html:not(.gsap-ready) [data-reveal],html:not(.gsap-ready) [data-reveal-group] > 
   transform:scaleX(0); transform-origin:0 50%; background:var(--grad-gold);
   box-shadow:0 0 12px rgba(201,162,75,.55); pointer-events:none}
 
+/* ============================================================
+   Mobile layout refinements
+   ============================================================ */
+@media (max-width:960px){
+  /* Contact: put the enquiry form first, drop the redundant map (footer already has one) */
+  .contact-grid > div:nth-child(2){order:-1}
+  .contact-grid .map-frame{display:none}
+}
+@media (max-width:760px){
+  /* Reservation card: in the stacked (column) layout, flex-basis:300px on the text
+     block was reserving 300px of height and leaving a big gap above the buttons */
+  .reserve__text{flex:0 0 auto; width:100%}
+}
+@media (max-width:600px){
+  /* Accommodation: compact 2-up grid instead of one oversized card per row */
+  .rooms.grid--4{grid-template-columns:1fr 1fr; gap:.85rem}
+  .rooms .room-card .label{padding:.9rem .8rem}
+  .rooms .room-card .label b{font-size:.95rem; margin-bottom:.15rem}
+  .rooms .room-card .label span{font-size:.56rem; letter-spacing:.1em}
+
+  /* Feature / amenity tiles (home "Our Features" + Facilities): neat compact 2-up grid */
+  .grid--3{grid-template-columns:1fr 1fr; gap:.8rem}
+  .feature{padding:1.25rem 1rem; border-radius:16px}
+  .feature .ic{width:44px; height:44px; font-size:1.1rem; margin-bottom:.7rem; border-radius:12px}
+  .feature h3{font-size:.95rem; margin:0 0 .3rem}
+  .feature p{font-size:.76rem; line-height:1.45;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+  .feature .amenity-no{top:.85rem; right:.95rem; font-size:1.05rem}
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
