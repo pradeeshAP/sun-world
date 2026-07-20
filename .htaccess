@@ -1,0 +1,46 @@
+# ============================================================
+#  Hotel Sun World — Apache / cPanel config
+#  Force HTTPS + non-www, 301 old .php URLs -> new .html,
+#  custom 404, gzip + browser caching.
+# ============================================================
+RewriteEngine On
+
+# --- Force HTTPS ---
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Force non-www (canonical host) ---
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# --- 301 redirects: legacy .php URLs -> new .html (preserve Google rankings) ---
+RewriteRule ^index\.php$          /                    [R=301,L]
+RewriteRule ^onlinebooking\.php$  /                    [R=301,L]
+RewriteRule ^aboutus\.php$        /aboutus.html        [R=301,L]
+RewriteRule ^services\.php$       /services.html       [R=301,L]
+RewriteRule ^ayurvedic\.php$      /ayurvedic.html      [R=301,L]
+RewriteRule ^facilities\.php$     /facilities.html     [R=301,L]
+RewriteRule ^virtualtour\.php$    /virtualtour.html    [R=301,L]
+RewriteRule ^roomtariff\.php$     /roomtariff.html     [R=301,L]
+RewriteRule ^contact\.php$        /contact.html        [R=301,L]
+
+# --- Custom error page ---
+ErrorDocument 404 /404.html
+
+# --- Gzip compression ---
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml \
+    application/javascript application/json image/svg+xml
+</IfModule>
+
+# --- Browser caching ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg        "access plus 1 month"
+  ExpiresByType image/png         "access plus 1 month"
+  ExpiresByType image/webp        "access plus 1 month"
+  ExpiresByType image/svg+xml     "access plus 1 month"
+  ExpiresByType text/css          "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/html         "access plus 1 day"
+</IfModule>

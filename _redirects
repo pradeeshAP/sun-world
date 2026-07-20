@@ -1,0 +1,10 @@
+# Netlify / Cloudflare Pages — legacy .php -> new .html (301)
+/index.php          /                  301!
+/onlinebooking.php  /                  301!
+/aboutus.php        /aboutus.html      301!
+/services.php       /services.html     301!
+/ayurvedic.php      /ayurvedic.html    301!
+/facilities.php     /facilities.html   301!
+/virtualtour.php    /virtualtour.html  301!
+/roomtariff.php     /roomtariff.html   301!
+/contact.php        /contact.html      301!

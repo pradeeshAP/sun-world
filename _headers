@@ -1,0 +1,5 @@
+# ⚠️ UAT ONLY — blocks search engines from indexing the test site.
+# ❗ DELETE this file (or empty it) before deploying to production (hotelsunworld.com),
+#    otherwise the live site will also be hidden from Google.
+/*
+  X-Robots-Tag: noindex, nofollow
